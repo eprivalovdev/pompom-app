@@ -116,7 +116,28 @@ h1 {
   background: var(--badge); color: var(--badge-text);
   font-weight: 800; font-size: 16px; padding: 12px 20px; border-radius: 999px;
 }
-.hero-art { justify-self: center; width: min(320px, 80%); }
+.hero-art { justify-self: center; width: min(320px, 80%); margin: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+
+/* Pompom in the hero is the app's own animated rig (pompom-rig.css, inlined SVG): tap = pet, press and hold = the raindrop
+   shake (pompom.js). He breathes and blinks on his own. */
+.hero-art .mascot {
+  width: 100%; cursor: pointer; border-radius: 40px; outline: none;
+  touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent; transform-origin: 50% 86%;
+}
+.hero-art .mascot:focus-visible { outline: 3px solid var(--link); outline-offset: 4px; }
+.pet-hint { margin: 0; font-size: 14px; font-weight: 700; color: var(--sub); text-align: center; white-space: nowrap; }
+/* Until the first touch: now and then a little hop and a wiggle (the app's onboarding invites a tap the same way). */
+.hero-art .mascot.invite { animation: pompom-invite 900ms cubic-bezier(.45, 0, .55, 1); }
+@keyframes pompom-invite {
+  0% { transform: none; }
+  16% { transform: translateY(-12px) scale(1.02, .98); }
+  32% { transform: translateY(0) scale(1.03, .97); }
+  44% { transform: rotate(-4deg); }
+  58% { transform: rotate(4deg); }
+  72% { transform: rotate(-2deg); }
+  86%, 100% { transform: none; }
+}
 
 section { padding-block: 28px; }
 h2 { font-size: 30px; line-height: 1.15; font-weight: 900; margin: 0 0 8px; text-wrap: balance; }
@@ -212,7 +233,7 @@ footer p { margin: 4px 0; }
 
 @media (max-width: 760px) {
   .hero { grid-template-columns: 1fr; padding-bottom: 36px; }
-  .hero-art { order: -1; width: 200px; }
+  .hero-art { order: -1; width: 240px; }
   .moods { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cards { grid-template-columns: 1fr; }
   .note { flex-direction: column; text-align: center; }
@@ -227,4 +248,5 @@ footer p { margin: 4px 0; }
 
 @media (prefers-reduced-motion: reduce) {
   summary::after { transition: none; }
+  .hero-art .mascot.invite { animation: none; }
 }
