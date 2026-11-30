@@ -1,0 +1,230 @@
+/* Pompom site: the app's own look. Day sky over a blue-grey ground, cream cards, ink text, rounded type.
+   Dark mode is the app's night sky. Colours are the app's Palette tokens. */
+
+:root {
+  --ground: #E8F0F4;
+  --card: #FFFDF8;
+  --card-plus: #FFF6DC;
+  --ink: #1F3340;
+  --sub: #5B6B76;
+  --line: #DCE5EA;
+  --sky-top: #86BEE0;
+  --sky-mid: #C9E1EC;
+  --sky-low: #F6E5C4;
+  --badge: #1F3340;
+  --badge-text: #FFE08A;
+  --link: #2C6A8E;
+  --stress: #B84A28;
+  --energy: #8F5C00;
+  --sleep: #4552A0;
+  --heart: #1B7470;
+  --shadow: 0 1px 2px rgba(31, 51, 64, 0.06), 0 8px 24px rgba(31, 51, 64, 0.06);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #101A36;
+    --card: #1A2650;
+    --card-plus: #24305E;
+    --ink: #FFF4DE;
+    --sub: #B9C3E0;
+    --line: #2E3B6E;
+    --sky-top: #16224A;
+    --sky-mid: #2A3B72;
+    --sky-low: #4A5A92;
+    --badge: #FFE08A;
+    --badge-text: #1F3340;
+    --link: #A9C8F0;
+    --stress: #F0A285;
+    --energy: #F4BE48;
+    --sleep: #A9B8F0;
+    --heart: #7FD0C8;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    color-scheme: dark;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, -apple-system, sans-serif;
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+img { max-width: 100%; height: auto; }
+
+a { color: var(--link); text-underline-offset: 2px; }
+a:hover { text-decoration-thickness: 2px; }
+
+.skip {
+  position: absolute; left: -999px; top: 8px;
+  background: var(--card); color: var(--ink); padding: 8px 14px; border-radius: 12px;
+}
+.skip:focus { left: 12px; z-index: 10; }
+
+.wrap {
+  width: 100%;
+  max-width: 980px;
+  margin: 0 auto;
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
+}
+
+/* The sky band behind the header and the hero, faded into the ground like the app's Now screen. */
+.sky {
+  background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 55%, var(--sky-low) 82%, var(--ground) 100%);
+}
+
+.top {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding-block: 18px;
+}
+.brand {
+  display: flex; align-items: center; gap: 10px;
+  color: var(--ink); text-decoration: none; font-weight: 800; font-size: 19px;
+}
+.brand img { width: 36px; height: 36px; border-radius: 9px; }
+.nav { display: flex; gap: 4px; flex-wrap: wrap; }
+.nav a {
+  color: var(--ink); text-decoration: none; font-weight: 700; font-size: 15px;
+  padding: 8px 12px; border-radius: 999px;
+}
+.nav a:hover, .nav a[aria-current="page"] { background: color-mix(in srgb, var(--card) 70%, transparent); }
+
+/* Home hero: words on the left, Pompom on the right. */
+.hero {
+  display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 24px; align-items: center;
+  padding-block: 28px 56px;
+}
+.eyebrow {
+  font-size: 13px; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); opacity: 0.8;
+  margin: 0 0 10px;
+}
+h1 {
+  font-size: clamp(38px, 6vw, 60px); line-height: 1.04; font-weight: 900; margin: 0 0 16px; text-wrap: balance;
+}
+.lead { font-size: 19px; line-height: 1.5; margin: 0 0 24px; max-width: 34em; }
+.soon {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--badge); color: var(--badge-text);
+  font-weight: 800; font-size: 16px; padding: 12px 20px; border-radius: 999px;
+}
+.hero-art { justify-self: center; width: min(320px, 80%); }
+
+section { padding-block: 28px; }
+h2 { font-size: 30px; line-height: 1.15; font-weight: 900; margin: 0 0 8px; text-wrap: balance; }
+.section-lead { color: var(--sub); margin: 0 0 22px; max-width: 40em; }
+
+/* Four moods: one card per stress state. */
+.moods { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.mood {
+  background: var(--card); border-radius: 22px; padding: 14px 16px 18px; box-shadow: var(--shadow); text-align: center;
+}
+.mood img { width: 120px; height: 120px; display: block; margin: 0 auto 4px; }
+.mood h3 { margin: 0; font-size: 19px; font-weight: 900; }
+.mood p { margin: 4px 0 0; color: var(--sub); font-size: 15px; line-height: 1.4; }
+
+/* Feature cards. */
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.card { background: var(--card); border-radius: 22px; padding: 20px 22px; box-shadow: var(--shadow); min-width: 0; }
+.card.plus { background: var(--card-plus); }
+.label {
+  font-size: 12px; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 6px;
+}
+.label.stress { color: var(--stress); }
+.label.energy { color: var(--energy); }
+.label.sleep { color: var(--sleep); }
+.label.heart { color: var(--heart); }
+.label.ink { color: var(--sub); }
+.card h3 { margin: 0 0 6px; font-size: 22px; line-height: 1.2; font-weight: 900; }
+.card p { margin: 0; color: var(--sub); }
+.tufts { display: flex; gap: 6px; margin-top: 12px; }
+.tufts img { width: 64px; height: 64px; }
+
+.tag {
+  display: inline-block; background: var(--badge); color: var(--badge-text);
+  font-size: 12px; font-weight: 900; letter-spacing: 0.08em; padding: 3px 9px; border-radius: 999px; vertical-align: middle;
+}
+
+.note {
+  display: flex; gap: 18px; align-items: center;
+  background: var(--card); border-radius: 22px; padding: 18px 22px; box-shadow: var(--shadow);
+}
+.note img { width: 96px; height: 96px; flex: none; }
+.note p { margin: 0; color: var(--sub); }
+.note strong { color: var(--ink); }
+
+/* Text pages (privacy, terms, support). */
+.page-head { padding-block: 18px 44px; }
+.page-head h1 { font-size: clamp(34px, 5vw, 48px); margin-bottom: 8px; }
+.page-head p { margin: 0; max-width: 40em; }
+.doc {
+  background: var(--card); border-radius: 26px; box-shadow: var(--shadow);
+  padding: clamp(22px, 4vw, 40px); margin-bottom: 40px;
+}
+.doc h2 { font-size: 23px; margin: 30px 0 8px; }
+.doc h2:first-child { margin-top: 0; }
+.doc p, .doc li { max-width: 40em; }
+.doc ul { padding-left: 1.2em; }
+.doc li { margin-bottom: 6px; }
+.doc .meta { color: var(--sub); font-size: 15px; }
+.toc { color: var(--sub); font-size: 15px; margin: 0 0 18px; }
+.toc a { color: var(--sub); }
+.short {
+  background: var(--card-plus); border-radius: 18px; padding: 16px 20px; margin: 0 0 8px;
+}
+.short p { margin: 0; }
+table.types { border-collapse: collapse; width: 100%; font-size: 15px; }
+.types-scroll { overflow-x: auto; }
+table.types th, table.types td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.types th { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--sub); }
+
+/* Support questions. */
+details {
+  background: var(--card); border-radius: 18px; box-shadow: var(--shadow); padding: 0 20px; margin-bottom: 10px;
+}
+summary {
+  cursor: pointer; list-style: none; font-weight: 800; font-size: 18px; padding: 16px 0;
+  display: flex; justify-content: space-between; gap: 12px;
+}
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; font-weight: 900; color: var(--sub); transition: transform 0.2s ease; }
+details[open] summary::after { transform: rotate(45deg); }
+details > div { padding-bottom: 16px; color: var(--sub); }
+details > div p { margin: 0 0 10px; }
+.contact {
+  background: var(--card-plus); border-radius: 22px; padding: 20px 22px; margin: 26px 0 40px;
+}
+.contact p { margin: 0 0 6px; }
+.mail { font-weight: 800; font-size: 19px; user-select: all; }
+
+footer { padding-block: 26px 40px; color: var(--sub); font-size: 14px; }
+footer .links { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 10px; }
+footer a { color: var(--sub); }
+footer p { margin: 4px 0; }
+
+@media (max-width: 760px) {
+  .hero { grid-template-columns: 1fr; padding-bottom: 36px; }
+  .hero-art { order: -1; width: 200px; }
+  .moods { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cards { grid-template-columns: 1fr; }
+  .note { flex-direction: column; text-align: center; }
+}
+
+@media (max-width: 480px) {
+  .brand { font-size: 17px; gap: 8px; }
+  .brand img { width: 32px; height: 32px; }
+  .nav { flex-wrap: nowrap; gap: 0; }
+  .nav a { font-size: 14px; padding: 8px 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  summary::after { transition: none; }
+}
